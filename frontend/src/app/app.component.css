@@ -1,0 +1,185 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+}
+
+.header-toolbar {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header-toolbar mat-icon {
+  margin-right: 8px;
+  color: #ec4899;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.dashboard-container {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 960px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glass-card {
+  background: rgba(30, 41, 59, 0.7) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px !important;
+  color: #f8fafc !important;
+}
+
+.glass-card mat-card-title {
+  color: #f8fafc;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-form-field-flex {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  border-radius: 8px !important;
+}
+
+::ng-deep .mat-mdc-input-element {
+  color: #e2e8f0 !important;
+  font-family: monospace;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #94a3b8;
+}
+
+.empty-icon {
+  font-size: 64px;
+  height: 64px;
+  width: 64px;
+  color: #475569;
+  margin-bottom: 16px;
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.risk-table {
+  width: 100%;
+  background: transparent !important;
+}
+
+::ng-deep .mat-mdc-table {
+  background: transparent !important;
+}
+
+::ng-deep .mat-mdc-header-row {
+  background: rgba(15, 23, 42, 0.8) !important;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  color: #94a3b8 !important;
+  font-weight: 600 !important;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+::ng-deep .mat-mdc-cell {
+  color: #f8fafc !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.patient-id-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  padding: 12px 0;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.vitals-cell div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: #cbd5e1;
+}
+
+.vitals-cell mat-icon {
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+  color: #64748b;
+}
+
+.risk-chip {
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+::ng-deep .high-risk-row {
+  background: rgba(220, 38, 38, 0.1) !important;
+  transition: all 0.3s ease;
+}
+
+::ng-deep .high-risk-row:hover {
+  background: rgba(220, 38, 38, 0.15) !important;
+}
+
+::ng-deep .medium-risk-row {
+  background: rgba(217, 119, 6, 0.1) !important;
+}
+
+::ng-deep .medium-risk-row:hover {
+  background: rgba(217, 119, 6, 0.15) !important;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.reason-chip {
+  margin: 2px;
+}
+
+.text-muted {
+  color: #64748b;
+  font-style: italic;
+}

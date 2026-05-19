@@ -1,0 +1,89 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <span><mat-icon>favorite</mat-icon> Patient Risk Monitor</span>
+  <span class="spacer"></span>
+</mat-toolbar>
+
+<main class="dashboard-container">
+  <!-- Input Section -->
+  <mat-card class="glass-card input-card">
+    <mat-card-header>
+      <mat-card-title>Input Vitals (JSON)</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Patient Vitals JSON Array</mat-label>
+        <textarea matInput [(ngModel)]="vitalsInputText" rows="10"></textarea>
+      </mat-form-field>
+      <button mat-raised-button color="accent" (click)="submitVitals()" [disabled]="isLoading">
+        <mat-icon>analytics</mat-icon> Analyze Risk
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Results Section -->
+  <mat-card class="glass-card results-card">
+    <mat-card-header>
+      <mat-card-title>Risk Dashboard</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="riskData.length === 0 && !isLoading" class="empty-state">
+        <mat-icon class="empty-icon">monitor_heart</mat-icon>
+        <p>No patient data available. Submit vitals to analyze.</p>
+      </div>
+
+      <div class="table-container" *ngIf="riskData.length > 0">
+        <table mat-table [dataSource]="riskData" class="risk-table">
+          
+          <!-- Patient Column -->
+          <ng-container matColumnDef="patient">
+            <th mat-header-cell *matHeaderCellDef> Patient ID </th>
+            <td mat-cell *matCellDef="let element" class="patient-id-cell">
+              <div class="avatar">{{element.patient.charAt(0)}}</div>
+              <span>{{element.patient}}</span>
+            </td>
+          </ng-container>
+
+          <!-- Vitals Column -->
+          <ng-container matColumnDef="vitals">
+            <th mat-header-cell *matHeaderCellDef> Vitals </th>
+            <td mat-cell *matCellDef="let element" class="vitals-cell">
+              <div><mat-icon inline>favorite</mat-icon> {{element.heart_rate || 'N/A'}} bpm</div>
+              <div><mat-icon inline>air</mat-icon> {{element.oxygen || 'N/A'}}%</div>
+              <div><mat-icon inline>thermostat</mat-icon> {{element.temperature || 'N/A'}}°F</div>
+            </td>
+          </ng-container>
+
+          <!-- Risk Column -->
+          <ng-container matColumnDef="risk">
+            <th mat-header-cell *matHeaderCellDef> Risk Level </th>
+            <td mat-cell *matCellDef="let element">
+              <mat-chip-set>
+                <mat-chip [color]="getRiskColor(element.risk)" highlighted class="risk-chip">
+                  {{element.risk}} (Score: {{element.score}})
+                </mat-chip>
+              </mat-chip-set>
+            </td>
+          </ng-container>
+
+          <!-- Reasons Column -->
+          <ng-container matColumnDef="reasons">
+            <th mat-header-cell *matHeaderCellDef> Alerts </th>
+            <td mat-cell *matCellDef="let element">
+              <mat-chip-set>
+                <mat-chip *ngFor="let reason of element.reasons" color="warn" class="reason-chip">
+                  <mat-icon matChipAvatar>warning</mat-icon>
+                  {{reason}}
+                </mat-chip>
+                <span *ngIf="element.reasons.length === 0" class="text-muted">Normal</span>
+              </mat-chip-set>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
+              [ngClass]="{'high-risk-row': row.risk === 'High', 'medium-risk-row': row.risk === 'Medium'}"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</main>
